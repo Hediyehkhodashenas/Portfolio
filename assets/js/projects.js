@@ -22,7 +22,7 @@
   showcase (see Action Sports Club). Projects without it show none.
 */
 window.PROJECTS = [
-  {
+{
     slug: "action-sports-club",
     title: "Action Sports Club",
     category: "digital",
@@ -37,7 +37,7 @@ window.PROJECTS = [
       { src: "assets/work/action-sports-club/club.webp", alt: "The club section with studio photography, hours and amenities", caption: "The club", width: 1440, height: 1034 },
       { src: "assets/work/action-sports-club/reviews.webp", alt: "Social proof section showing a 5.0 Google rating from 283 reviews", caption: "Reviews", width: 1440, height: 604 },
       { src: "assets/work/action-sports-club/location.webp", alt: "Location, hours and reservation calls to action", caption: "Location & booking", width: 1440, height: 1478 },
-      { src: "assets/work/action-sports-club/mobile-home.webp", alt: "Mobile homepage of the Action Sports Club website", caption: "Mobile — home", width: 390, height: 844 },
+      { src: "assets/work/action-sports-club/mobile-home.webp", alt: "Mobile homepage of the Action Sports Club website", caption: "Home", width: 390, height: 844 },
       { src: "assets/work/action-sports-club/mobile-classes.webp", alt: "Mobile classes section of the Action Sports Club website", caption: "Mobile — classes", width: 390, height: 2410 }
     ],
     /* Case study: rendered below the showcase in the project view (#case-study).
@@ -50,6 +50,7 @@ window.PROJECTS = [
         title: "Build Direction A, with two refinements.",
         score: "32",
         outOf: "35",
+        label: "Direction A · Dark industrial",
         text: "A won on honesty and differentiation. Its dark, teal-accented system is the studio's own interior, so the one real photo fits without retouching, and visitors see the same room when they walk in.",
         refinementsLabel: "Before Figma refinement, A borrows two things from the alternatives",
         refinements: [
@@ -61,6 +62,7 @@ window.PROJECTS = [
           { key: "B", score: "26", text: "The most “Nişantaşı” look, but it has to warm a dark industrial photo into something the room is not, and it blends in with nearby pilates studios." }
         ]
       },
+      compareAside: "One real studio photo, three treatments.",
       compare: [
         { src: "assets/work/action-sports-club/case-study/compare-desktop-hero-A-B-C.webp", width: 2400, height: 486, caption: "Desktop first screen · A, B, C", alt: "The three desktop hero screens side by side: A on near-black with a wide heavy headline, teal accents and a framed studio photo; B on cream with a serif headline and the photo in an arch; C on black with a giant condensed headline over a teal duotone photo and a round 5.0 rating sticker." },
         { src: "assets/work/action-sports-club/case-study/compare-mobile-hero-A-B-C.webp", width: 1250, height: 844, caption: "Mobile first screen · A, B, C", alt: "The three mobile hero screens side by side: A dark with a teal WhatsApp button and the 5.0 rating card, B cream with an arch photo above a serif headline, C black with a teal duotone photo, rating sticker and stacked condensed headline. Each has a sticky WhatsApp booking bar." }
@@ -138,6 +140,8 @@ window.PROJECTS = [
       },
       benchmarks: {
         method: "Loaded in headless Chrome at 1440 and 390 px on 13 Nov 2026.",
+        headers: ["Site", "What we saw", "Booking", "Takeaway for ASC"],
+        keys: ["seen", "booking", "lesson"],
         rows: [
           { name: "Urban Health Pilates", where: "Teşvikiye", href: "https://urbanhealthpilates.com/", seen: "Sand background, all-monospace type, full-screen intro video before the site", booking: "“Rezervasyon yap” plus a floating WhatsApp button", lesson: "Locals respond to warm, Turkish-first premium. Never gate the offer behind an intro." },
           { name: "Freya Nişantaşı", where: "Nişantaşı", href: "https://freyanisantasi.com/", seen: "Lora serif with Manrope, green on white, real studio photo under a dark overlay", booking: "“Randevu al” button and a phone number", lesson: "A serif reads as care. A template layout and heavy overlay flatten the photo." },
@@ -211,40 +215,170 @@ window.PROJECTS = [
       }
     }
   },
-  {
-    slug: "stocksnotifier",
-    title: "StocksNotifier",
+{
+    slug: "nihan-cafe-mutfak",
+    title: "Nihan Cafe & Mutfak",
     category: "digital",
-    context: "Collabry",
-    year: "2024",
-    role: "Product Manager",
-    summary: "A Collabry app I worked on as Product Manager.",
-    scope: ["UI/UX", "Product & market analysis", "App logo", "Social content"],
-    media: []
+    context: "Website design",
+    year: "2026",
+    role: "UI/UX & visual design",
+    summary: "A one-page front door for a neighbourhood café-kitchen in Bostancı, Istanbul, handing off to its existing menu.",
+    scope: ["Website design", "UI/UX", "Visual design", "Responsive"],
+    media: [
+      { src: "assets/work/nihan-cafe-mutfak/home.webp", alt: "Nihan Cafe & Mutfak homepage: “Ev mutfağı, Bostancı’da.” beside an arched storefront photograph, an open-now chip, a 5.0 rating from 136 Google reviews, and call, directions and menu buttons.", caption: "Homepage", width: 1440, height: 797 },
+      { src: "assets/work/nihan-cafe-mutfak/gunun.webp", alt: "Today’s menu section, Günün Menüsü, inviting a call to hear the day’s dishes.", caption: "Today's menu", width: 1440, height: 309 },
+      { src: "assets/work/nihan-cafe-mutfak/menu.webp", alt: "Menu highlights section with category tabs and dated prices from 16.11.2026, including Nihan Kahvaltı, Menemen and Peynirli Poğaça, and a link to the full menu.", caption: "Menu", width: 1440, height: 938 },
+      { src: "assets/work/nihan-cafe-mutfak/siparis.webp", alt: "Orders and catering section covering group events, home food and börek orders, and special-occasion cakes, with call and WhatsApp actions.", caption: "Orders", width: 1440, height: 525 },
+      { src: "assets/work/nihan-cafe-mutfak/hakkimizda.webp", alt: "About section quoting the owner’s line “aklım yiyemediklerimde kaldı”, a side-angle storefront photograph, and the 5.0 Google rating from 136 reviews.", caption: "About", width: 1440, height: 649 },
+      { src: "assets/work/nihan-cafe-mutfak/iletisim.webp", alt: "Location and hours: Mehmet Şevki Paşa Caddesi No: 2/D, a week’s opening hours, a click-to-load map, and the café’s own contact details.", caption: "Location", width: 1440, height: 1043 },
+      { src: "assets/work/nihan-cafe-mutfak/mobile-home.webp", alt: "Mobile homepage of the Nihan Cafe & Mutfak website, with the storefront photograph, headline, open-now chip, rating, and three action tiles for call, directions and menu.", caption: "Home", width: 390, height: 844 },
+      { src: "assets/work/nihan-cafe-mutfak/mobile-gunun.webp", alt: "Mobile today’s menu section, Günün Menüsü.", caption: "Today's menu", width: 390, height: 556 },
+      { src: "assets/work/nihan-cafe-mutfak/mobile-menu.webp", alt: "Mobile menu highlights with category tabs and dated prices.", caption: "Menu", width: 390, height: 1212 },
+      { src: "assets/work/nihan-cafe-mutfak/mobile-siparis.webp", alt: "Mobile orders and catering section with call and WhatsApp actions.", caption: "Orders", width: 390, height: 911 },
+      { src: "assets/work/nihan-cafe-mutfak/mobile-hakkimizda.webp", alt: "Mobile about section with the owner’s quote, a storefront photograph and the Google rating.", caption: "About", width: 390, height: 1045 },
+      { src: "assets/work/nihan-cafe-mutfak/mobile-iletisim.webp", alt: "Mobile location and hours, with a click-to-load map and the café’s own contact details.", caption: "Location", width: 390, height: 1434 },
+    ],
+    caseStudy: {
+      title: "A good menu with no front door",
+      lede: "Three complete website directions for a Bostancı café-kitchen, built, compared and narrowed to one recommendation.",
+      disclaimer: "This is Hediyeh Khodashenas's design proposal for a prospective client, not the café's official site.",
+      decision: {
+        title: "Build Direction A (Ev defteri — warm editorial), with three refinements from C.",
+        score: "33",
+        outOf: "40",
+        label: "Direction A · Ev defteri",
+        text: "A scored 33 out of 40. It was strongest on feeling like Nihan (home kitchen, woman-owned, script sign) and on handing off to the existing menu at nihancafe.com.",
+        refinementsLabel: "Before going further, A borrows three things from C",
+        refinements: [
+          "A mobile status bar.",
+          "Three action tiles.",
+          "A compact price list for drinks."
+        ],
+        others: [
+          { key: "C", score: "32", text: "Mahalle panosu, a close second at 32. It scored highest on the mobile first screen and on a scannable, dated price list." },
+          { key: "B", score: "28", text: "Vitrin scored 28. It was strongest on making the food appetising with real photos, but weakest on continuity with the existing menu site." }
+        ]
+      },
+      compare: [
+        { src: "assets/work/nihan-cafe-mutfak/case-study/compare-desktop-hero-A-B-C.webp", width: 3396, height: 781, caption: "Desktop first screen · A, B, C", alt: "The three desktop first screens side by side: A Ev defteri, a warm paper page with a serif headline and an arched storefront photograph; B Vitrin, a dark page of product photographs; C Mahalle panosu, a bright information-first layout with a day’s-menu card and three action tiles." },
+        { src: "assets/work/nihan-cafe-mutfak/case-study/compare-mobile-hero-A-B-C.webp", width: 1776, height: 1299, caption: "Mobile first screen · A, B, C", alt: "The three mobile first screens side by side for directions A, B and C." }
+      ],
+      directions: [
+        {
+          key: "A", name: "Ev defteri", score: "33", recommended: true,
+          idea: "Ev defteri — warm editorial.",
+          swatches: ["#F6EFE4", "#7A3E22"],
+          facts: [
+            ["Palette", "Paper #F6EFE4, brown #7A3E22 (extending the menu site’s #783F23), olive for the open state."],
+            ["Type", "Fraunces + DM Sans + Caveat."],
+            ["Hand-off", "Designed to continue into the existing menu at nihancafe.com."]
+          ],
+          desktop: { src: "assets/work/nihan-cafe-mutfak/case-study/A-ev-defteri--desktop-hero.webp", width: 1600, height: 800, alt: "Direction A desktop hero: a warm paper page, Fraunces headline “Ev mutfağı, Bostancı’da.”, open-now and 5.0 rating chips, and an arched photograph of the café’s glass front." },
+          mobile: { src: "assets/work/nihan-cafe-mutfak/case-study/A-ev-defteri--mobile-hero.webp", width: 780, height: 1716, alt: "Direction A mobile hero: the storefront photograph, the same headline, open-now and rating chips, and three action tiles." },
+          screens: [
+            { name: "Hero", image: "desktop" },
+            { name: "Menü", src: "assets/work/nihan-cafe-mutfak/case-study/A-ev-defteri--desktop-menu.webp", width: 1600, height: 1041, alt: "Direction A menu highlights: category tabs and a dated selection of dishes with prices, plus a link to the full menu." },
+            { name: "İletişim", src: "assets/work/nihan-cafe-mutfak/case-study/A-ev-defteri--desktop-iletisim.webp", width: 1600, height: 952, alt: "Direction A location section with the address, a week of hours and a click-to-load map." }
+          ]
+        },
+        {
+          key: "B", name: "Vitrin", score: "28",
+          idea: "Dark and photo-led.",
+          swatches: ["#1C1D1B", "#C9A46A"],
+          facts: [
+            ["Palette", "Slate #1C1D1B, brass #C9A46A."],
+            ["Type", "Bodoni Moda + Manrope."],
+            ["Photo", "Slate product photos as a seamless mosaic."]
+          ],
+          desktop: { src: "assets/work/nihan-cafe-mutfak/case-study/B-vitrin--desktop-hero.webp", width: 1600, height: 908, alt: "Direction B desktop hero: a dark page with a large serif headline and a mosaic of the café’s product photographs." },
+          mobile: { src: "assets/work/nihan-cafe-mutfak/case-study/B-vitrin--mobile-hero.webp", width: 780, height: 1733, alt: "Direction B mobile hero: a dark, photo-led first screen." },
+          screens: [
+            { name: "Hero", image: "desktop" },
+            { name: "Menü", src: "assets/work/nihan-cafe-mutfak/case-study/B-vitrin--desktop-menu.webp", width: 1600, height: 2362, alt: "Direction B menu section on a dark ground, built from the café’s product photographs." },
+            { name: "İletişim", src: "assets/work/nihan-cafe-mutfak/case-study/B-vitrin--desktop-iletisim.webp", width: 1600, height: 1075, alt: "Direction B location and hours on the dark slate palette." }
+          ]
+        },
+        {
+          key: "C", name: "Mahalle panosu", score: "32",
+          idea: "Practical, information first.",
+          swatches: ["#1F5E4A", "#D9472B", "#E8B43A"],
+          facts: [
+            ["Palette", "Tile white, green #1F5E4A, tomato #D9472B, mustard #E8B43A."],
+            ["Type", "Bricolage Grotesque + Public Sans + Caveat chalk."]
+          ],
+          desktop: { src: "assets/work/nihan-cafe-mutfak/case-study/C-mahalle-panosu--desktop-hero.webp", width: 1600, height: 662, alt: "Direction C desktop hero: a bright information-first layout with a day’s-menu card, three action tiles, and a compact first screen." },
+          mobile: { src: "assets/work/nihan-cafe-mutfak/case-study/C-mahalle-panosu--mobile-hero.webp", width: 780, height: 1733, alt: "Direction C mobile hero: status information, a day’s-menu price and three action tiles on the first screen." },
+          screens: [
+            { name: "Hero", image: "desktop" },
+            { name: "Menü", src: "assets/work/nihan-cafe-mutfak/case-study/C-mahalle-panosu--desktop-menu.webp", width: 1600, height: 975, alt: "Direction C menu section, a compact dated price list." },
+            { name: "İletişim", src: "assets/work/nihan-cafe-mutfak/case-study/C-mahalle-panosu--desktop-iletisim.webp", width: 1600, height: 764, alt: "Direction C location and hours." }
+          ]
+        }
+      ],
+      problem: {
+        facts: [
+          ["Business", "Nihan Cafe & Mutfak, a woman-owned neighbourhood café-kitchen in Bostancı, Kadıköy (Mehmet Şevki Paşa Cd. No:2/d)."],
+          ["Proof it already has", "Google 5.0 from 136 reviews (25 Nov 2026) and an active Instagram, @nihan_cafe."],
+          ["Current site", "nihancafe.com is a new menu-only page (prices dated 16.11.2026) with no hours, map, rating, Instagram link, order or catering information, or structured data. The root URL lands on /menu."],
+          ["The opportunity", "The new page is the front door that hands off to the existing menu."]
+        ],
+        job: "Turn a Google or Instagram visitor into a visit, a call, or an order.",
+        jobDetail: "The one-page home has to answer whether it is open now, where it is, and how to order a cake or a tray of börek, then send the visitor on to the existing menu at nihancafe.com."
+      },
+      benchmarks: {
+        method: "Reviewed Wednesday 25 Nov 2026 in headless Chrome at 1440×900 and 390×844, plus a full-page capture. Only what was observed is recorded; there are no performance measurements here.",
+        headers: ["Site", "What we saw", "Takeaway"],
+        keys: ["seen", "lesson"],
+        rows: [
+          { name: "nihancafe.com", where: "the café’s own menu", href: "https://nihancafe.com/menu", seen: "Sand and paper palette, brown accent, Georgia italic wordmark; a searchable menu of about 120 items with dated prices. Well built on mobile. No hours, map, Instagram, rating, or ordering information.", lesson: "The menu is solved and should be linked, not rebuilt. The new page is the front door: hours, place, proof, orders." },
+          { name: "Çiya Sofrası", where: "Kadıköy", href: "https://www.ciya.com.tr/", seen: "A fixed-width table layout on olive, Verdana, image navigation. Not responsive at 390 px. “Günün menüsü” is a top-level idea.", lesson: "Even a famous Kadıköy kitchen relies on reputation more than its site. Story plus food categories is a natural structure; “günün menüsü” belongs near the top." },
+          { name: "Kırıntı", where: "Istanbul", href: "https://www.kirinti.com.tr/", seen: "Strong retro identity, gold display type, off-white paper, a three-slide hero carousel. Readable on mobile, with a tel: link and no WhatsApp.", lesson: "A nostalgic Turkish voice can make a café memorable, but a carousel hides content and illustrations can outrank the food." },
+          { name: "Pigro Coffee", where: "Bostancı", href: "https://www.pigrocoffee.com/", seen: "Black page, caps headings. On 25 Nov 2026 the logo and most section images failed to load. No tel: or WhatsApp; content is about the chain, not the Bostancı shop.", lesson: "The local bar is low: a fast page whose images always load already stands out. Avoid caps-only dark templates." },
+          { name: "Kronotrop", where: "Istanbul", href: "https://www.kronotrop.com.tr/", seen: "Warm grey, strong product photography on plain backgrounds, e-commerce first. An app-update banner sat in the H1 on load, followed by a cookie modal.", lesson: "Consistent product photography on one background makes a grid look premium, but a pop-up stack buries the offer." },
+          { name: "Ottolenghi", where: "London", href: "https://ottolenghi.co.uk/", seen: "White page, a pinned “Book a table” CTA, and a hero that promotes catering and group dining. A cookie banner covered the lower half on mobile.", lesson: "Catering and group orders deserve a first-screen slot. Top-down food photography suits deli-style dishes." },
+          { name: "Tartine", where: "San Francisco", href: "https://tartinebakery.com/", seen: "Typewriter-like monospaced type, an ochre order button, and its own blocks for special-order cakes. A cookie banner covered most of the first screen.", lesson: "Special-order cakes as their own block matches Nihan’s yaş pasta and bayram orders." },
+          { name: "GAIL’s Bakery", where: "London", href: "https://gailsbread.co.uk/", seen: "A clean grotesk with a handwritten script accent, cream ground, and occasion-led merchandising (catering, gifts). Readable on mobile.", lesson: "A single handwritten accent humanises a clean type system, a good fit for the script “Nihan” wordmark; occasion-led merchandising is a useful pattern." }
+        ],
+        notReviewed: "Failed to load on 25 Nov 2026: Kantin (HTTP 500), Baylan Pastanesi, Van Kahvaltı Evi and Mangerie (connection closed), Lokanta Maya (robot challenge), Privato Cafe (a domain-sale page), Honey & Co (Cloudflare 403).",
+        after: "Of the Turkish café sites tried besides nihancafe.com, most were broken, unresponsive or blocked. Nobody in the local set showed today’s hours, a map and a call button together on the first screen. Cookie walls, pop-ups and carousels covered the offer on four of the sites reviewed — none of that belongs on this page."
+      },
+      evaluation: {
+        note: "Scores are the designer's judgement after building all three directions, not user-test results.",
+        criteria: [
+          ["Mobile first screen answers open / where / call", 4, 3, 5],
+          ["Feels like Nihan (home kitchen, woman-owned, script sign)", 5, 3, 3],
+          ["Makes the food appetising with real photos", 4, 5, 3],
+          ["Continuity with nihancafe.com/menu (hand-off)", 5, 2, 2],
+          ["Orders and catering visibility", 4, 5, 4],
+          ["Menu scanability with dated prices", 4, 3, 5],
+          ["Distinct from local benchmarks", 3, 4, 5],
+          ["Easy to maintain when prices change", 4, 3, 5]
+        ],
+        totals: [33, 28, 32],
+        measures: {
+          title: "Measured on the builds: desktop page length",
+          rows: [["A", 4256], ["B", 6461], ["C", 3336]],
+          classTitle: "Mobile page length",
+          classRows: [["A", 6147], ["B", 7051], ["C", 5826]],
+          note: "A with every menu tab expanded measured 14,667 px on mobile — why tabs were kept."
+        }
+      },
+      solution: {
+        why: [
+          "A scored highest (33/40), including 5 for feeling like Nihan and 5 for handing off to the existing menu.",
+          "The brown #7A3E22 extends the menu site’s #783F23, so the front door and the menu can feel like one place.",
+          "Menu tabs were kept because expanding every tab measured 14,667 px on mobile."
+        ],
+        needs: [
+          "Permission to use the Google-listing and nihancafe.com photographs.",
+          "Confirm WhatsApp on the 0544 number, the email, and the Getir and Uber Eats listings.",
+          "A real logo file."
+        ],
+        how: "A visitor from Google or Instagram sees what the café is (a home-style kitchen in Bostancı), whether it is open, the 5.0 rating from 136 reviews, where it is, and how to call or order, then is sent on to the existing menu at nihancafe.com. Every fact on the page comes from the public listings and the café’s own menu, dated 16.11.2026, in the brief."
+      }
+    }
   },
-  {
-    slug: "movie-catcher",
-    title: "Movie Catcher",
-    category: "digital",
-    context: "Collabry",
-    year: "2024",
-    role: "Product Manager",
-    summary: "A Collabry app I worked on as Product Manager.",
-    scope: ["UI/UX", "Product & market analysis", "App logo", "Social content"],
-    media: []
-  },
-  {
-    slug: "reaxio",
-    title: "Reaxio",
-    category: "digital",
-    context: "Collabry",
-    year: "2024",
-    role: "Product Manager",
-    summary: "A Collabry app I worked on as Product Manager.",
-    scope: ["UI/UX", "Product & market analysis", "App logo", "Social content"],
-    media: []
-  },
-  {
+{
     slug: "speaksynq",
     title: "Speaksynq",
     category: "digital",
@@ -377,107 +511,5 @@ window.PROJECTS = [
       {"src": "assets/work/speaksynq/system/information-architecture.webp", "alt": "Information architecture map of the Speaksynq app", "caption": "Information architecture & navigation", "width": 1600, "height": 1038, "group": "System design", "row": "Architecture & flows", "kind": "board"},
       {"src": "assets/work/speaksynq/system/user-journey.webp", "alt": "User journey diagram with the main flows and decision points", "caption": "User journey · main flows", "width": 1600, "height": 1464, "group": "System design", "row": "Architecture & flows", "kind": "board"}
     ]
-  },
-  {
-    slug: "online-coffee-market",
-    title: "Online Coffee Market",
-    category: "digital",
-    context: "Project",
-    year: "",
-    role: "Analysis, website & MVP",
-    summary: "An aromatic coffee brand, from analysis to a first version.",
-    scope: ["Market analysis", "SWOT", "Website", "MVP"],
-    media: []
-  },
-  {
-    slug: "digital-product-branding",
-    title: "Digital Product Branding & Market Analysis",
-    category: "digital",
-    context: "Project",
-    year: "",
-    role: "Branding & analysis",
-    summary: "Identity and positioning, developed together.",
-    scope: ["Branding", "Market analysis"],
-    media: []
-  },
-  {
-    slug: "ai-teaching-assistant",
-    title: "AI Teaching Assistant Agent",
-    category: "digital",
-    context: "Project",
-    year: "",
-    role: "",
-    summary: "Exam papers and worksheets from a single prompt.",
-    scope: ["AI agent", "Education", "Prompt to document"],
-    media: []
-  },
-  {
-    slug: "rumi-human-aura",
-    title: "Rumi & Human Aura",
-    category: "visual",
-    context: "Freelance",
-    year: "2023",
-    role: "Cover designer",
-    summary: "Book cover for Akram Jahangir Tuyserkani.",
-    scope: ["Book cover", "Visual design"],
-    media: []
-  },
-  {
-    slug: "plano",
-    title: "PLANO Online Reservation Platform",
-    category: "visual",
-    context: "Website content",
-    year: "2021",
-    role: "Content writer & creator",
-    summary: "Blog posts and advertisement content.",
-    scope: ["Blog writing", "Advertisement content"],
-    note: "Content only — blogs and advertising.",
-    media: []
-  },
-  {
-    slug: "healthy-community-food-delivery",
-    title: "GYM / Healthy Community Food Delivery Service",
-    category: "engineering",
-    context: "Beykoz Üniversitesi",
-    year: "2022",
-    role: "Engineering project",
-    summary: "Food delivery for a gym and healthy-living community.",
-    scope: ["User-friendly website", "Personalised nutrition", "Sustainable delivery"],
-    award: "1st Place — Engineering Project of the Year 2022, Beykoz Üniversitesi",
-    media: []
-  },
-  {
-    slug: "quality-management-nike",
-    title: "Quality Management — Nike",
-    category: "engineering",
-    context: "Academic study",
-    year: "",
-    role: "Quality management study",
-    summary: "Sportswear QC, with Nike as the subject.",
-    scope: ["Quality control", "Checklist design", "Portal concept"],
-    note: "Academic project — not a Nike commission or employment.",
-    media: []
-  },
-  {
-    slug: "florist-production-planning",
-    title: "Florist Production Planning",
-    category: "engineering",
-    context: "Academic study",
-    year: "",
-    role: "Production planning",
-    summary: "Planning a florist’s production across three horizons.",
-    scope: ["Daily plan", "Weekly plan", "Monthly plan"],
-    media: []
-  },
-  {
-    slug: "pedestal-fan-cost-analysis",
-    title: "Pedestal Fan Cost Analysis",
-    category: "engineering",
-    context: "Academic study",
-    year: "",
-    role: "Cost analysis",
-    summary: "An industrial engineering cost analysis.",
-    scope: ["Cost analysis"],
-    media: []
   }
 ];

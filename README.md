@@ -2,7 +2,7 @@
 
 Static site (HTML, CSS, JS). Dark theme. No build step.
 
-The home page is a **canvas** you can pan and zoom. Each project is a colourful **sticky note** (name + short tag). Next to them are clearly titled zones: About me, Experience, Education, Recognition, Contact. The first view frames all of them, and the section chips in the top bar fly the camera to each one. Clicking a project note zooms into it and opens that project's own **project canvas**, a second pannable space with a title note, a **Web** row of desktop frames and a **Mobile** row of phone frames. Projects without images show an honest "Designs coming soon" placeholder. A **List** view (top right) shows the same content as a plain page.
+The home page is a **canvas** you can pan and zoom. Each project is a colourful **sticky note** (name + short tag). Next to them are clearly titled zones: About me, Experience, Education, Recognition, Contact. The first view frames all of them, and the section chips in the top bar fly the camera to each one. The current set is Action Sports Club, Nihan Cafe & Mutfak, and Speaksynq. Clicking a project note zooms into it and opens that project's own **project canvas**, a second pannable space with a title note, a **Web** row of desktop frames and a **Mobile** row of phone frames. A **List** view (top right) shows the same content as a plain page.
 
 ## Publish on GitHub Pages
 1. Push these files to the root of the repository's `main` branch.
@@ -24,7 +24,7 @@ All paths are relative, so it works there and straight from disk (`file://`). `.
 - Images: put files in `assets/work/<slug>/` and list them in that project's `media` array. Frames with `width <= 500` go in the Mobile row, all others in the Web row. A project with no media shows the "Designs coming soon" placeholder. For bigger sets (see Speaksynq), give each media item a `group` (section title, e.g. "Web"), a `row` (flow title) and optionally `kind` ("board" or "component"). Frames then appear in labelled rows, in order, with arrows between steps, and the top bar gets section chips.
 - Home layout: `layoutHome()` in `main.js` (separate wide and phone layouts). Units are canvas px at 100% zoom.
 - Info notes: edit their text in `index.html` (`<aside class="note">`). The list view reuses the same text.
-- Case study: a project can carry an optional `caseStudy` object. It opens from the project canvas (the "Case study" button or card). `index.html?project=action-sports-club#case-study` lands on it directly. Images live in `assets/work/<slug>/case-study/`.
+- Case study: a project can carry an optional `caseStudy` object. It opens from the project canvas (the "Case study" button or card). `index.html?project=action-sports-club#case-study` or `?project=nihan-cafe-mutfak#case-study` lands on it directly. Images live in `assets/work/<slug>/case-study/`.
 - Preview locally: open `index.html` in a browser.
 
 ## Links

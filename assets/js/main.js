@@ -143,12 +143,13 @@
   function csList(arr, cls) {
     return '<ul class="' + cls + '">' + arr.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
   }
-  function csTabs(group, dirs, label) {
+  function csTabs(group, dirs, label, outOf) {
+    outOf = outOf || "35";
     return '<div class="cs-tabs" role="tablist" aria-label="' + esc(label) + '">' + dirs.map(function (d, i) {
       return '<button type="button" role="tab" class="cs-tab" id="' + group + "-tab-" + esc(d.key) + '" aria-controls="' + group + "-panel-" + esc(d.key) + '"' +
         ' aria-selected="' + (i === 0 ? "true" : "false") + '" tabindex="' + (i === 0 ? "0" : "-1") + '">' +
         '<span class="cs-tab-key">' + esc(d.key) + '</span><span class="cs-tab-name">' + esc(d.name) + "</span>" +
-        '<span class="cs-tab-score">' + esc(d.score) + "<small>/35</small></span></button>";
+        '<span class="cs-tab-score">' + esc(d.score) + "<small>/" + esc(outOf) + "</small></span></button>";
     }).join("") + "</div>";
   }
   function csPanel(group, d, i, inner) {
@@ -171,49 +172,63 @@
     csZoom = [];
     if (!cs) { caseEl.hidden = true; caseEl.innerHTML = ""; return; }
     var dec = cs.decision, dirs = cs.directions || [], pr = cs.problem, bm = cs.benchmarks, bs = cs.brainstorm, ev = cs.evaluation, so = cs.solution;
-    var toc = [["cs-decision", "Decision"], ["cs-directions", "Directions"], ["cs-problem", "Problem"], ["cs-bench", "Benchmarks"], ["cs-brainstorm", "Brainstorm"], ["cs-screens", "Variations"], ["cs-eval", "Evaluation"], ["cs-solution", "Solution"]];
-    var maxLen = Math.max.apply(null, ev.measures.rows.map(function (r) { return r[1]; }));
-
-    caseEl.innerHTML =
-      '<header class="cs-intro">' +
+    var outOf = (dec && dec.outOf) || "35";
+    var decLabel = (dec && dec.label) || (dirs[0] ? "Direction " + dirs[0].key + " · " + dirs[0].name : "");
+    var toc = [];
+    if (dec) toc.push(["cs-decision", "Decision"]);
+    if (dirs.length) toc.push(["cs-directions", "Directions"]);
+    if (pr) toc.push(["cs-problem", "Problem"]);
+    if (bm) toc.push(["cs-bench", "Benchmarks"]);
+    if (bs) toc.push(["cs-brainstorm", "Brainstorm"]);
+    if (dirs.some(function (d) { return d.screens && d.screens.length; })) toc.push(["cs-screens", "Variations"]);
+    if (ev) toc.push(["cs-eval", "Evaluation"]);
+    if (so) toc.push(["cs-solution", "Solution"]);
+    var maxLen = ev && ev.measures && ev.measures.rows ? Math.max.apply(null, ev.measures.rows.concat(ev.measures.classRows || []).map(function (r) { return r[1]; })) : 1;
+    var n = 0;
+    function nextNo() { n += 1; return pad(n); }
+    var html = '<header class="cs-intro">' +
         '<p class="cs-kicker"><span>Case study</span>' + esc(p.context || "") + "</p>" +
         '<h2 class="cs-title" id="cs-title" tabindex="-1">' + esc(cs.title) + "</h2>" +
         '<p class="cs-lede">' + esc(cs.lede) + "</p>" +
-        '<p class="cs-disclaimer"><span class="cs-dot" aria-hidden="true"></span>' + esc(cs.disclaimer) + "</p>" +
-        '<nav class="cs-toc" aria-label="Case study sections">' + toc.map(function (t, i) {
+        (cs.disclaimer ? '<p class="cs-disclaimer"><span class="cs-dot" aria-hidden="true"></span>' + esc(cs.disclaimer) + "</p>" : "") +
+        (toc.length ? '<nav class="cs-toc" aria-label="Case study sections">' + toc.map(function (t, i) {
           return '<a href="#' + t[0] + '" data-jump="' + t[0] + '"><span>' + pad(i + 1) + "</span>" + esc(t[1]) + "</a>";
-        }).join("") + "</nav>" +
-      "</header>" +
+        }).join("") + "</nav>" : "") +
+      "</header>";
 
-      /* 01 Decision */
-      '<section class="cs-sec" id="cs-decision" aria-labelledby="cs-decision-t">' +
-        csHead("01", "Decision", "cs-decision") +
+    if (dec) {
+      html += '<section class="cs-sec" id="cs-decision" aria-labelledby="cs-decision-t">' +
+        csHead(nextNo(), "Decision", "cs-decision") +
         '<div class="cs-decision">' +
-          '<div class="cs-score"><span class="cs-score-n">' + esc(dec.score) + '</span><span class="cs-score-of">/' + esc(dec.outOf) + '</span><span class="cs-score-l">Direction A · Dark industrial</span></div>' +
+          '<div class="cs-score"><span class="cs-score-n">' + esc(dec.score) + '</span><span class="cs-score-of">/' + esc(outOf) + '</span><span class="cs-score-l">' + esc(decLabel) + "</span></div>" +
           '<div class="cs-decision-body">' +
             '<p class="cs-eyebrow">Recommendation</p>' +
             '<p class="cs-callout">' + esc(dec.title) + "</p>" +
             '<p class="cs-p">' + esc(dec.text) + "</p>" +
-            '<p class="cs-sub">' + esc(dec.refinementsLabel) + "</p>" +
-            '<ol class="cs-refine">' + dec.refinements.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ol>" +
+            (dec.refinementsLabel ? '<p class="cs-sub">' + esc(dec.refinementsLabel) + "</p>" : "") +
+            (dec.refinements ? '<ol class="cs-refine">' + dec.refinements.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ol>" : "") +
           "</div>" +
-          '<ul class="cs-others">' + dec.others.map(function (o) {
-            return '<li><span class="cs-other-k">' + esc(o.key) + '</span><span class="cs-other-s">' + esc(o.score) + "<small>/35</small></span><p>" + esc(o.text) + "</p></li>";
-          }).join("") + "</ul>" +
+          (dec.others ? '<ul class="cs-others">' + dec.others.map(function (o) {
+            return '<li><span class="cs-other-k">' + esc(o.key) + '</span><span class="cs-other-s">' + esc(o.score) + "<small>/" + esc(outOf) + "</small></span><p>" + esc(o.text) + "</p></li>";
+          }).join("") + "</ul>" : "") +
         "</div>" +
-      "</section>" +
+      "</section>";
+    }
 
-      /* 02 Directions */
-      '<section class="cs-sec" id="cs-directions" aria-labelledby="cs-directions-t">' +
-        csHead("02", "Three directions", "cs-directions") +
-        '<figure class="cs-fig cs-fig-wide">' + csImg(cs.compare[0], cs.compare[0].caption) + "<figcaption>" + esc(cs.compare[0].caption) + "</figcaption></figure>" +
-        '<div class="cs-compare-row">' +
+    if (dirs.length && cs.compare && cs.compare[0]) {
+      var cmp = '<figure class="cs-fig cs-fig-wide">' + csImg(cs.compare[0], cs.compare[0].caption) + "<figcaption>" + esc(cs.compare[0].caption) + "</figcaption></figure>";
+      if (cs.compare[1] && bs && bs.question) {
+        cmp += '<div class="cs-compare-row">' +
           '<figure class="cs-fig">' + csImg(cs.compare[1], cs.compare[1].caption) + "<figcaption>" + esc(cs.compare[1].caption) + "</figcaption></figure>" +
           '<div class="cs-question"><p class="cs-eyebrow">The visual question</p><p class="cs-quote">' + esc(bs.question) + "</p>" +
-          '<p class="cs-mini">One real studio photo, three treatments.</p></div>' +
-        "</div>" +
+          (cs.compareAside ? '<p class="cs-mini">' + esc(cs.compareAside) + "</p>" : "") + "</div></div>";
+      } else if (cs.compare[1]) {
+        cmp += '<figure class="cs-fig cs-fig-wide">' + csImg(cs.compare[1], cs.compare[1].caption) + "<figcaption>" + esc(cs.compare[1].caption) + "</figcaption></figure>";
+      }
+      html += '<section class="cs-sec" id="cs-directions" aria-labelledby="cs-directions-t">' +
+        csHead(nextNo(), "Three directions", "cs-directions") + cmp +
         '<div class="cs-switch">' +
-          csTabs("csd", dirs, "Design directions") +
+          csTabs("csd", dirs, "Design directions", outOf) +
           dirs.map(function (d, i) {
             return csPanel("csd", d, i,
               '<div class="cs-dir">' +
@@ -230,101 +245,114 @@
               "</div>");
           }).join("") +
         "</div>" +
-      "</section>" +
+      "</section>";
+    }
 
-      /* 03 Problem */
-      '<section class="cs-sec" id="cs-problem" aria-labelledby="cs-problem-t">' +
-        csHead("03", "Problem and opportunity", "cs-problem") +
+    if (pr) {
+      html += '<section class="cs-sec" id="cs-problem" aria-labelledby="cs-problem-t">' +
+        csHead(nextNo(), "Problem and opportunity", "cs-problem") +
         '<div class="cs-two">' +
           '<dl class="cs-facts cs-facts-lg">' + pr.facts.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
           '<div class="cs-job"><p class="cs-eyebrow">The site\u2019s job is narrow</p><p class="cs-quote">' + esc(pr.job) + '</p><p class="cs-p">' + esc(pr.jobDetail) + "</p></div>" +
         "</div>" +
-      "</section>" +
+      "</section>";
+    }
 
-      /* 04 Benchmarks */
-      '<section class="cs-sec" id="cs-bench" aria-labelledby="cs-bench-t">' +
-        csHead("04", "Benchmarks", "cs-bench") +
+    if (bm) {
+      var heads = bm.headers || ["Site", "What we saw", "Booking", "Takeaway for ASC"];
+      var keys = bm.keys || ["seen", "booking", "lesson"];
+      html += '<section class="cs-sec" id="cs-bench" aria-labelledby="cs-bench-t">' +
+        csHead(nextNo(), "Benchmarks", "cs-bench") +
         '<p class="cs-mini cs-method">' + esc(bm.method) + "</p>" +
         '<div class="cs-table-wrap"><table class="cs-table cs-bench">' +
-          '<thead><tr><th scope="col">Site</th><th scope="col">What we saw</th><th scope="col">Booking</th><th scope="col">Takeaway for ASC</th></tr></thead><tbody>' +
+          "<thead><tr>" + heads.map(function (h) { return '<th scope="col">' + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" +
           bm.rows.map(function (r) {
-            return '<tr><th scope="row"><a href="' + esc(r.href) + '" target="_blank" rel="noopener">' + esc(r.name) + " ↗</a>" + (r.where ? "<small>" + esc(r.where) + "</small>" : "") + "</th>" +
-              '<td data-l="What we saw">' + esc(r.seen) + '</td><td data-l="Booking">' + esc(r.booking) + '</td><td data-l="Takeaway" class="cs-take">' + esc(r.lesson) + "</td></tr>";
+            return '<tr><th scope="row">' + (r.href ? '<a href="' + esc(r.href) + '" target="_blank" rel="noopener">' + esc(r.name) + " ↗</a>" : esc(r.name)) + (r.where ? "<small>" + esc(r.where) + "</small>" : "") + "</th>" +
+              keys.map(function (k, i) {
+                return '<td data-l="' + esc(heads[i + 1] || k) + '"' + (k === "lesson" ? ' class="cs-take"' : "") + ">" + esc(r[k] || "") + "</td>";
+              }).join("") + "</tr>";
           }).join("") +
         "</tbody></table></div>" +
-        '<p class="cs-mini">' + esc(bm.notReviewed) + "</p>" +
-      "</section>" +
+        (bm.notReviewed ? '<p class="cs-mini">' + esc(bm.notReviewed) + "</p>" : "") +
+        (bm.after ? '<p class="cs-p">' + esc(bm.after) + "</p>" : "") +
+      "</section>";
+    }
 
-      /* 05 Brainstorm */
-      '<section class="cs-sec" id="cs-brainstorm" aria-labelledby="cs-brainstorm-t">' +
-        csHead("05", "Brainstorm", "cs-brainstorm") +
+    if (bs) {
+      html += '<section class="cs-sec" id="cs-brainstorm" aria-labelledby="cs-brainstorm-t">' +
+        csHead(nextNo(), "Brainstorm", "cs-brainstorm") +
         '<div class="cs-grid4">' +
-          '<div class="cs-card"><p class="cs-eyebrow">Who visits</p><p class="cs-p">' + esc(bs.who) + "</p></div>" +
-          '<div class="cs-card"><p class="cs-eyebrow">How might we…</p>' + csList(bs.hmw, "cs-hmw") + "</div>" +
-          '<div class="cs-card"><p class="cs-eyebrow">Ideas kept</p><ul class="cs-kept">' + bs.kept.map(function (k) { return "<li>" + CS_TICK + "<span>" + esc(k) + "</span></li>"; }).join("") + "</ul></div>" +
-          '<div class="cs-card"><p class="cs-eyebrow">Ideas dropped</p><ul class="cs-dropped">' + bs.dropped.map(function (k) {
+          (bs.who ? '<div class="cs-card"><p class="cs-eyebrow">Who visits</p><p class="cs-p">' + esc(bs.who) + "</p></div>" : "") +
+          (bs.hmw ? '<div class="cs-card"><p class="cs-eyebrow">How might we…</p>' + csList(bs.hmw, "cs-hmw") + "</div>" : "") +
+          (bs.kept ? '<div class="cs-card"><p class="cs-eyebrow">Ideas kept</p><ul class="cs-kept">' + bs.kept.map(function (k) { return "<li>" + CS_TICK + "<span>" + esc(k) + "</span></li>"; }).join("") + "</ul></div>" : "") +
+          (bs.dropped ? '<div class="cs-card"><p class="cs-eyebrow">Ideas dropped</p><ul class="cs-dropped">' + bs.dropped.map(function (k) {
             return "<li>" + CS_CROSS + "<span><s>" + esc(k[0]) + "</s><small>" + esc(k[1]) + "</small></span></li>";
-          }).join("") + "</ul></div>" +
+          }).join("") + "</ul></div>" : "") +
         "</div>" +
-      "</section>" +
+      "</section>";
+    }
 
-      /* 06 Key-screen variations */
-      '<section class="cs-sec" id="cs-screens" aria-labelledby="cs-screens-t">' +
-        csHead("06", "Key-screen variations", "cs-screens") +
+    if (dirs.some(function (d) { return d.screens && d.screens.length; })) {
+      html += '<section class="cs-sec" id="cs-screens" aria-labelledby="cs-screens-t">' +
+        csHead(nextNo(), "Key-screen variations", "cs-screens") +
         '<div class="cs-switch">' +
-          csTabs("css", dirs, "Directions for key screens") +
+          csTabs("css", dirs, "Directions for key screens", outOf) +
           dirs.map(function (d, i) {
-            return csPanel("css", d, i, '<div class="cs-screens">' + d.screens.map(function (s) {
-              var m = s.image === "desktop" ? d.desktop : s;
+            return csPanel("css", d, i, '<div class="cs-screens">' + (d.screens || []).map(function (sc) {
+              var m = sc.image === "desktop" ? d.desktop : sc;
               return '<article class="cs-screen">' +
-                '<figure class="cs-fig">' + csImg(m, d.key + " · " + s.name) + "</figure>" +
-                '<div class="cs-screen-txt"><h4>' + esc(s.name) + "</h4>" +
-                  '<p class="cs-kv"><span class="cs-tag is-kept">' + CS_TICK + "Kept</span>" + esc(s.kept) + "</p>" +
-                  '<div class="cs-kv"><span class="cs-tag">' + CS_CROSS + "Dropped</span>" + csList(s.dropped, "cs-drop-list") + "</div>" +
+                '<figure class="cs-fig">' + csImg(m, d.key + " · " + sc.name) + "</figure>" +
+                '<div class="cs-screen-txt"><h4>' + esc(sc.name) + "</h4>" +
+                  (sc.kept ? '<p class="cs-kv"><span class="cs-tag is-kept">' + CS_TICK + "Kept</span>" + esc(sc.kept) + "</p>" : "") +
+                  (sc.dropped ? '<div class="cs-kv"><span class="cs-tag">' + CS_CROSS + "Dropped</span>" + csList(sc.dropped, "cs-drop-list") + "</div>" : "") +
                 "</div></article>";
             }).join("") + "</div>");
           }).join("") +
         "</div>" +
-        '<p class="cs-mini">' + esc(cs.screensNote) + "</p>" +
-      "</section>" +
+        (cs.screensNote ? '<p class="cs-mini">' + esc(cs.screensNote) + "</p>" : "") +
+      "</section>";
+    }
 
-      /* 07 Evaluation */
-      '<section class="cs-sec" id="cs-eval" aria-labelledby="cs-eval-t">' +
-        csHead("07", "Evaluation", "cs-eval") +
-        '<p class="cs-disclaimer cs-disclaimer-sm"><span class="cs-dot" aria-hidden="true"></span>' + esc(ev.note) + "</p>" +
+    if (ev) {
+      html += '<section class="cs-sec" id="cs-eval" aria-labelledby="cs-eval-t">' +
+        csHead(nextNo(), "Evaluation", "cs-eval") +
+        (ev.note ? '<p class="cs-disclaimer cs-disclaimer-sm"><span class="cs-dot" aria-hidden="true"></span>' + esc(ev.note) + "</p>" : "") +
         '<div class="cs-eval">' +
           '<div class="cs-table-wrap"><table class="cs-table cs-scores">' +
-            '<caption class="sr">Scores from 1 to 5 per criterion for directions A, B and C, total out of 35</caption>' +
+            '<caption class="sr">Scores from 1 to 5 per criterion for each direction, total out of ' + esc(outOf) + "</caption>" +
             '<thead><tr><th scope="col">Criterion</th>' + dirs.map(function (d) { return '<th scope="col" class="dir-' + esc(d.key) + '">' + esc(d.key) + "<small>" + esc(d.name) + "</small></th>"; }).join("") + "</tr></thead><tbody>" +
             ev.criteria.map(function (c) {
-              return '<tr><th scope="row">' + esc(c[0]) + "</th>" + [1, 2, 3].map(function (k) {
-                return '<td class="dir-' + dirs[k - 1].key + '">' + dots(c[k]) + '<span class="cs-num">' + esc(c[k]) + "</span></td>";
+              return '<tr><th scope="row">' + esc(c[0]) + "</th>" + dirs.map(function (d, k) {
+                return '<td class="dir-' + d.key + '">' + dots(c[k + 1]) + '<span class="cs-num">' + esc(c[k + 1]) + "</span></td>";
               }).join("") + "</tr>";
             }).join("") +
-            '</tbody><tfoot><tr><th scope="row">Total /35</th>' + ev.totals.map(function (t, k) { return '<td class="dir-' + dirs[k].key + '">' + esc(t) + "</td>"; }).join("") + "</tr></tfoot>" +
+            '</tbody><tfoot><tr><th scope="row">Total /' + esc(outOf) + "</th>" + ev.totals.map(function (t, k) { return '<td class="dir-' + dirs[k].key + '">' + esc(t) + "</td>"; }).join("") + "</tr></tfoot>" +
           "</table></div>" +
-          '<div class="cs-measure">' +
+          (ev.measures ? '<div class="cs-measure">' +
             '<p class="cs-eyebrow">' + esc(ev.measures.title) + "</p>" + bars(ev.measures.rows, maxLen) +
-            '<p class="cs-eyebrow">' + esc(ev.measures.classTitle) + "</p>" + bars(ev.measures.classRows, maxLen) +
-            '<p class="cs-mini">' + esc(ev.measures.note) + "</p>" +
-          "</div>" +
+            (ev.measures.classTitle && ev.measures.classRows ? '<p class="cs-eyebrow">' + esc(ev.measures.classTitle) + "</p>" + bars(ev.measures.classRows, maxLen) : "") +
+            (ev.measures.note ? '<p class="cs-mini">' + esc(ev.measures.note) + "</p>" : "") +
+          "</div>" : "") +
         "</div>" +
-      "</section>" +
+      "</section>";
+    }
 
-      /* 08 Solution */
-      '<section class="cs-sec" id="cs-solution" aria-labelledby="cs-solution-t">' +
-        csHead("08", "Solution", "cs-solution") +
+    if (so) {
+      html += '<section class="cs-sec" id="cs-solution" aria-labelledby="cs-solution-t">' +
+        csHead(nextNo(), "Solution", "cs-solution") +
         '<div class="cs-grid3">' +
-          '<div class="cs-card is-accent"><p class="cs-eyebrow">Why A wins</p>' + csList(so.why, "cs-ticks") + "</div>" +
-          '<div class="cs-card"><p class="cs-eyebrow">What A still needs</p>' + csList(so.needs, "cs-arrows") + "</div>" +
-          '<div class="cs-card"><p class="cs-eyebrow">How it solves the problem</p><p class="cs-p">' + esc(so.how) + "</p></div>" +
+          (so.why ? '<div class="cs-card is-accent"><p class="cs-eyebrow">Why A wins</p>' + csList(so.why, "cs-ticks") + "</div>" : "") +
+          (so.needs ? '<div class="cs-card"><p class="cs-eyebrow">What A still needs</p>' + csList(so.needs, "cs-arrows") + "</div>" : "") +
+          (so.how ? '<div class="cs-card"><p class="cs-eyebrow">How it solves the problem</p><p class="cs-p">' + esc(so.how) + "</p></div>" : "") +
         "</div>" +
-      "</section>" +
+      "</section>";
+    }
 
-      '<footer class="cs-end">' +
-        '<p>' + esc(cs.disclaimer) + "</p>" +
+    html += '<footer class="cs-end">' +
+        (cs.disclaimer ? "<p>" + esc(cs.disclaimer) + "</p>" : "") +
         '<a href="#project-view" data-jump="project-view" class="cs-top">Back to the project canvas ↑</a>' +
       "</footer>";
+    caseEl.innerHTML = html;
     caseEl.hidden = false;
   }
 
@@ -472,40 +500,67 @@
     notes.forEach(function (n) { var c = n.el.dataset.cat; (byCat[c] = byCat[c] || []).push(n); });
     var LABEL = 64;          // room above a note for its zone title
 
+    var usedCats = SECTIONS.filter(function (sec) { return (byCat[sec.key] || []).length; });
+    SECTIONS.forEach(function (sec) {
+      $("sec-" + sec.key).style.display = (usedCats.length > 1 && (byCat[sec.key] || []).length) ? "" : "none";
+    });
+
     if (!narrow) {
-      // Left: hero, About me, Contact.  Right: Projects grid, then Experience / Education / Recognition.
+      // Left: hero, About me, Contact.  Right: Projects, then Experience / Education / Recognition.
       place(intro, 0, 0, 540);
       place($("note-about"), 0, intro.offsetHeight + 34 + LABEL, 470);
       var ab = elRect($("note-about"));
       place($("note-contact"), 0, ab.y + ab.h + 40 + LABEL, 470);
 
-      var CW = 172, CH = 142, G = 18, GG = 40, X0 = 640, Y0 = 64;
+      var X0 = 640, Y0 = 64;
       place($("zone-projects"), X0, Y0);
-      var gx = X0;
-      [["digital", 4], ["visual", 1], ["engineering", 2]].forEach(function (g) {
-        var list = byCat[g[0]] || [], cols = g[1];
-        place($("sec-" + g[0]), gx, Y0);
-        list.forEach(function (n, i) {
-          var x = gx + (i % cols) * (CW + G), y = Y0 + Math.floor(i / cols) * (CH + G);
+      var featured = notes.length <= 3 && usedCats.length <= 1;
+      if (featured) {
+        var CW = 380, CH = 252, G = 40;
+        notes.forEach(function (n, i) {
+          var x = X0 + i * (CW + G), y = Y0;
+          n.el.classList.add("pn--lg");
           place(n.el, x, y); n.el.style.width = CW + "px"; n.el.style.height = CH + "px";
           n.x = x; n.y = y; n.w = CW; n.h = CH;
         });
-        gx += cols * (CW + G) - G + GG;
-      });
+      } else {
+        var gx = X0, CW2 = 172, CH2 = 142, G2 = 18, GG = 40;
+        var colOf = { digital: 4, visual: 1, engineering: 2 };
+        usedCats.forEach(function (sec) {
+          var list = byCat[sec.key], cols = Math.min(list.length, colOf[sec.key] || 3);
+          place($("sec-" + sec.key), gx, Y0);
+          list.forEach(function (n, i) {
+            n.el.classList.remove("pn--lg");
+            var x = gx + (i % cols) * (CW2 + G2), y = Y0 + Math.floor(i / cols) * (CH2 + G2);
+            place(n.el, x, y); n.el.style.width = CW2 + "px"; n.el.style.height = CH2 + "px";
+            n.x = x; n.y = y; n.w = CW2; n.h = CH2;
+          });
+          gx += cols * (CW2 + G2) - G2 + GG;
+        });
+      }
       var pr = union(notes);
       var iy = pr.y + pr.h + 52 + LABEL;
-      place($("note-experience"), X0, iy, 400);
-      place($("note-education"), X0 + 440, iy, 330);
-      place($("note-recognition"), X0 + 810, iy, 380);
+      var span = Math.max(pr.w, 1220);
+      place($("note-experience"), X0, iy, Math.round(span * 400 / 1220));
+      place($("note-education"), X0 + Math.round(span * 440 / 1220), iy, Math.round(span * 330 / 1220));
+      place($("note-recognition"), X0 + Math.round(span * 810 / 1220), iy, Math.round(span * 380 / 1220));
     } else {
       // Phones: a compact overview with bigger type, framed whole on first load.
       var W = 960; LABEL = 96;
       place(intro, 0, 0, W);
-      var CWn = 180, CHn = 140, Gn = 15, Y = intro.offsetHeight + 40 + LABEL;
+      var Y = intro.offsetHeight + 40 + LABEL;
       place($("zone-projects"), 0, Y);
-      SECTIONS.forEach(function (s) { $("sec-" + s.key).style.display = "none"; });
+      var nN = notes.length, Gn, CWn, CHn, colsN;
+      if (nN <= 3) {
+        Gn = 24; colsN = Math.max(nN, 1);
+        CWn = Math.floor((W - (colsN - 1) * Gn) / colsN);
+        CHn = 220;
+      } else {
+        Gn = 15; colsN = 5; CWn = 180; CHn = 140;
+      }
       notes.forEach(function (n, i) {
-        var x = (i % 5) * (CWn + Gn), y = Y + Math.floor(i / 5) * (CHn + Gn);
+        n.el.classList.toggle("pn--lg", nN <= 3);
+        var x = (i % colsN) * (CWn + Gn), y = Y + Math.floor(i / colsN) * (CHn + Gn);
         place(n.el, x, y); n.el.style.width = CWn + "px"; n.el.style.height = CHn + "px";
         n.x = x; n.y = y; n.w = CWn; n.h = CHn;
       });
@@ -518,7 +573,6 @@
       place($("note-recognition"), 0, y3, half);
       place($("note-contact"), half + 24, y3, half);
     }
-    if (!narrow) SECTIONS.forEach(function (s) { $("sec-" + s.key).style.display = ""; });
     [].forEach.call(world.querySelectorAll(".note"), function (el) { el.style.setProperty("--r", (Number(el.dataset.r) || 0) + "deg"); });
 
     INFO.forEach(function (pair) { var r = elRect($(pair[0])); place($("zl-" + pair[0]), r.x, r.y); });
@@ -1362,6 +1416,7 @@
     groups.id = "lv-groups";
     groups.innerHTML = '<span id="lv-projects" class="lv-anchor"></span>' + SECTIONS.map(function (s) {
       var list = ORDER.map(bySlug).filter(function (p) { return p.category === s.key; });
+      if (!list.length) return "";
       return '<section class="lv-group" aria-labelledby="lv-' + s.key + '">' +
         '<h3 class="lv-sec" id="lv-' + s.key + '">' + esc(s.label) + ' <span>' + pad(list.length) + "</span></h3>" +
         '<ol class="lv-list">' + list.map(function (p) {
