@@ -511,5 +511,211 @@ window.PROJECTS = [
       {"src": "assets/work/speaksynq/system/information-architecture.webp", "alt": "Information architecture map of the Speaksynq app", "caption": "Information architecture & navigation", "width": 1600, "height": 1038, "group": "System design", "row": "Architecture & flows", "kind": "board"},
       {"src": "assets/work/speaksynq/system/user-journey.webp", "alt": "User journey diagram with the main flows and decision points", "caption": "User journey · main flows", "width": 1600, "height": 1464, "group": "System design", "row": "Architecture & flows", "kind": "board"}
     ]
+  },
+{
+    slug: "citi-piti-terzi",
+    title: "Çıtı Pıtı Terzi",
+    category: "visual",
+    context: "Logo design",
+    year: "2026",
+    role: "Logo & visual identity",
+    summary: "A logo and visual identity for a neighbourhood tailor in Beşiktaş, built around the name çıtı pıtı.",
+    scope: ["Logo design", "Visual identity", "Brand system", "Website design"],
+    showcase: "page",
+    media: [
+      { src: "assets/work/citi-piti-terzi/logo/F2-lockup-light.svg", alt: "Çıtı Pıtı Terzi lockup on cream: the wordmark with needle-shaped ı letters and the line Terzi · Zafer Usta · Beşiktaş.", caption: "Lockup · light", width: 1200, height: 554, group: "Logo", row: "Lockup", kind: "component" },
+      { src: "assets/work/citi-piti-terzi/logo/F2-lockup-dark.svg", alt: "Çıtı Pıtı Terzi lockup on ink: cream wordmark, pink needle letters, and the Beşiktaş sub-line.", caption: "Lockup · dark", width: 1200, height: 554, group: "Logo", row: "Lockup", kind: "component" },
+      { src: "assets/work/citi-piti-terzi/logo/F2-icon-light.svg", alt: "Çıtı Pıtı Terzi icon on cream: a needle threaded through its eye, set in a pink arched window shape.", caption: "Icon · light", width: 560, height: 560, group: "Logo", row: "Icon", kind: "component" },
+      { src: "assets/work/citi-piti-terzi/logo/F2-icon-dark.svg", alt: "Çıtı Pıtı Terzi icon on ink: the arched pink window with a cream needle and thread.", caption: "Icon · dark", width: 560, height: 560, group: "Logo", row: "Icon", kind: "component" },
+      { src: "assets/work/citi-piti-terzi/logo/F2-wordmark-light.svg", alt: "Çıtı Pıtı wordmark on cream, without the sub-line, showing the four needle-shaped ı letters.", caption: "Wordmark · light", width: 1200, height: 468, group: "Logo", row: "Wordmark", kind: "component" },
+      { src: "assets/work/citi-piti-terzi/logo/F2-wordmark-dark.svg", alt: "Çıtı Pıtı wordmark on ink, without the sub-line.", caption: "Wordmark · dark", width: 1200, height: 468, group: "Logo", row: "Wordmark", kind: "component" },
+      { src: "assets/work/citi-piti-terzi/directions/concept-sheet.webp", alt: "Sheet of seven logo concepts for Çıtı Pıtı Terzi, A to G, with the refined F2 mark on a dark panel labelled as the result of two refinement rounds.", caption: "Seven concepts and the F2 refinement", width: 2000, height: 1456, group: "Directions", row: "A–G", kind: "board" },
+      { src: "assets/work/citi-piti-terzi/brand/sheet-F2.webp", alt: "Brand sheet for the final F2 mark: lockups on light and dark, the arched-window icon, 110 px avatar, 32 px favicon, and a 180 px-wide lockup.", caption: "F2 brand sheet", width: 1600, height: 900, group: "Brand", row: "System", kind: "board" },
+      { src: "assets/work/citi-piti-terzi/applications/mock-F2.webp", alt: "Applied mock-ups of the F2 logo: a shop-window and hanging sign, a phone profile at 110 px, and a visiting card with the shop’s own address and phone number.", caption: "Window, profile and card", width: 2000, height: 844, group: "Applications", row: "Mock-ups", kind: "board" },
+      { src: "assets/work/citi-piti-terzi/web/home.webp", alt: "Çıtı Pıtı Terzi website homepage: headline “Paçadan fermuara, her türlü tadilat.”, an open-now chip, a call button, the 5.0 rating from 547 Google reviews, and the logo in the nav.", caption: "Homepage", width: 1440, height: 821, group: "Web", row: "Pembe İğne" },
+      { src: "assets/work/citi-piti-terzi/web/hizmetler.webp", alt: "Services section of the Çıtı Pıtı Terzi website, set as icon cards.", caption: "Services", width: 1440, height: 567, group: "Web", row: "Pembe İğne" },
+      { src: "assets/work/citi-piti-terzi/web/atolye.webp", alt: "Atelier section with the line “Adı çıtı pıtı, işi titiz.” and a photograph of the workshop interior.", caption: "Atelier", width: 1440, height: 453, group: "Web", row: "Pembe İğne" },
+      { src: "assets/work/citi-piti-terzi/web/yorumlar.webp", alt: "Google ratings section showing 547 reviews with an average of 5.0, dated 3 December 2026, and score bars, with no review quotes.", caption: "Reviews", width: 1440, height: 429, group: "Web", row: "Pembe İğne" },
+      { src: "assets/work/citi-piti-terzi/web/iletisim.webp", alt: "Location and hours for the Beşiktaş shop, with a click-to-load map and the shop’s own phone number.", caption: "Location", width: 1440, height: 806, group: "Web", row: "Pembe İğne" },
+      { src: "assets/work/citi-piti-terzi/mobile/home.webp", alt: "Mobile homepage of the Çıtı Pıtı Terzi website, with the headline, open-now chip, rating and a sticky call bar.", caption: "Home", width: 390, height: 844, group: "Mobile", row: "Pembe İğne" },
+      { src: "assets/work/citi-piti-terzi/mobile/hizmetler.webp", alt: "Mobile services section of the Çıtı Pıtı Terzi website.", caption: "Services", width: 390, height: 958, group: "Mobile", row: "Pembe İğne" },
+      { src: "assets/work/citi-piti-terzi/mobile/atolye.webp", alt: "Mobile atelier section with the workshop photograph.", caption: "Atelier", width: 390, height: 820, group: "Mobile", row: "Pembe İğne" },
+      { src: "assets/work/citi-piti-terzi/mobile/yorumlar.webp", alt: "Mobile Google ratings section, 547 reviews averaging 5.0.", caption: "Reviews", width: 390, height: 708, group: "Mobile", row: "Pembe İğne" },
+      { src: "assets/work/citi-piti-terzi/mobile/iletisim.webp", alt: "Mobile location and hours, with a click-to-load map.", caption: "Location", width: 390, height: 1502, group: "Mobile", row: "Pembe İğne" }
+    ],
+    caseStudy: {
+      title: "A logo only this name can have",
+      lede: "Seven logo directions and three website directions for a Beşiktaş neighbourhood tailor, built, compared and narrowed to one mark and one page.",
+      disclaimer: "This is Hediyeh Khodashenas's design proposal for a prospective client, not the shop's official site.",
+      decision: {
+        title: "Build logo F “İğne Gözlü ı”, in its second refinement (F2).",
+        score: "52",
+        outOf: "60",
+        label: "Logo F · İğne Gözlü ı",
+        text: "F scored 52 out of 60 after two refinement rounds (49 before). The four dotless ı in ÇITI PITI become sewing needles, with thread running through the last eye. The matching site is Direction A, Pembe İğne, at 36 out of 40.",
+        refinementsLabel: "Two rounds of refinement on F",
+        refinements: [
+          "Round 1 (F1): the first needles were straight-sided with a short conical tip and read as pencils; at 1.32× x-height the ı risked reading as “l”. They were shortened to 1.04× x-height, given a long curved taper that dips below the baseline, and a slimmer slotted eye, with the thread passing through the last eye.",
+          "Round 2 (F2, final): the icon sits inside the shop’s arched window shape in vitrin pink, so the mark also carries the equity of concept E. A wordmark-only variant is used in the nav. The sub-line “TERZİ · ZAFER USTA · BEŞİKTAŞ” is used only above 240 px wide."
+        ],
+        others: [
+          { key: "A", score: "45", text: "İplik Kuyruğu scored 45. Warm and legible, but it reads as café or bakery — Fraunces is widely used in food — and the stitch line vanishes under 200 px." },
+          { key: "E", score: "45", text: "Vitrin Kemeri also scored 45. It has full continuity with the existing pink window lettering, but it is a tidy-up of that lettering, not a new idea, and the arch spacing is irregular at small sizes." }
+        ]
+      },
+      compare: [
+        { src: "assets/work/citi-piti-terzi/directions/concept-sheet.webp", width: 2000, height: 1456, caption: "Seven logo concepts, plus the F2 refinement", alt: "A sheet of seven logo concepts, A to G, with the refined F2 mark on a dark panel." }
+      ],
+      directions: [
+        {
+          key: "F", name: "İğne Gözlü ı", score: "52", recommended: true,
+          idea: "The four dotless ı become sewing needles; thread runs through the last eye.",
+          swatches: ["#D7336B", "#1E2433", "#F7F1E6"],
+          facts: [
+            ["Type", "Baloo 2 (800). Rounded, heavy and friendly, with stems wide enough to become needles, and a full Turkish character set."],
+            ["Colours", "Ink #1E2433 with pink needles #D7336B. The final icon sits in vitrin pink, the colour cleaned from the existing window vinyl."],
+            ["Why it was kept", "It uses the one thing only this name has; it is Turkish-specific; and it is playful in the same way as “çıtı pıtı”."]
+          ],
+          desktop: { src: "assets/work/citi-piti-terzi/case-study/sheet-F2.webp", width: 1600, height: 900, caption: "F2 brand sheet", alt: "Brand sheet for the final F2 mark, with lockups, the arched-window icon and small-size checks." }
+        },
+        {
+          key: "A", name: "İplik Kuyruğu", score: "45",
+          idea: "The ç’s cedilla becomes a pink thread that runs as a running stitch under the word and ends in a needle.",
+          swatches: ["#1E2433", "#D7336B", "#F7F1E6"],
+          facts: [
+            ["Type", "Fraunces 640, SOFT 100, WONK."],
+            ["Colours", "Ink #1E2433, pink #D7336B."],
+            ["Why it was not chosen", "Warm and legible, but it reads as café or bakery, and the stitch line vanishes under 200 px."]
+          ],
+          desktop: { src: "assets/work/citi-piti-terzi/case-study/sheet-A.webp", width: 1600, height: 900, caption: "A brand sheet", alt: "Brand sheet for concept A, İplik Kuyruğu." }
+        },
+        {
+          key: "E", name: "Vitrin Kemeri", score: "45",
+          idea: "The existing arched pink window lettering, redrawn properly.",
+          swatches: ["#D7336B", "#1E2433"],
+          facts: [
+            ["Type", "DM Serif Display."],
+            ["Colours", "Pink and ink."],
+            ["Why it was not chosen", "It scores 10 for continuity, but it is a tidy-up, not a new idea; arch text spacing is irregular at small sizes. Its window-arch equity was carried into the F2 icon."]
+          ],
+          desktop: { src: "assets/work/citi-piti-terzi/case-study/sheet-E.webp", width: 1600, height: 900, caption: "E brand sheet", alt: "Brand sheet for concept E, Vitrin Kemeri." }
+        }
+      ],
+      problem: {
+        facts: [
+          ["Business", "Çıtı Pıtı Terzi Zafer Usta, a tailor at Türkali, İmamzade Sk. No:4/A, Beşiktaş, Istanbul."],
+          ["Proof it already has", "Google 5.0 from 547 reviews (3 Dec 2026). No website (Google shows “Web sitesi ekleyin”), and no Instagram was found."],
+          ["Existing identity", "The only identity is hot-pink vinyl lettering on the shop window: a serif arched “ÇITI PITI TERZİ”, then “ZAFER USTA” and the phone number. No logo, no symbol, no fascia sign."],
+          ["The opportunity", "Every Istanbul tailor site reviewed uses the same fashion-house look (Didone italic, cream or black, scissors or monogram). The name “çıtı pıtı” (small, dainty, cute) is a gift no competitor has."]
+        ],
+        job: "Answer whether he is open, where exactly the shop is, whether he can do the job, and let the visitor call.",
+        jobDetail: "A mobile-first, Turkish, one-page site, with a telephone call as the first action, a map that loads on request, and live open or closed hours."
+      },
+      benchmarks: {
+        method: "Captured Thursday 3 Dec 2026, 10:25–10:30 (Europe/Istanbul) in headless Chrome at 1440×900 and 390×844. Only what was on the page is recorded.",
+        headers: ["Site", "What we saw", "Takeaway"],
+        keys: ["seen", "lesson"],
+        rows: [
+          { name: "Terzi Yaşar", where: "Kadıköy", href: "https://terziyasar.com/", seen: "Bodoni Moda headline on cream, owner portrait in an arch, Arayın / WhatsApp / Yol tarifi in a sticky mobile bar. Small scissors glyph plus a serif wordmark.", lesson: "A strong conversion pattern, but the same luxury-serif look as the others." },
+          { name: "Terzi Kemal & Ayşe", where: "Üsküdar", href: "https://www.terzikemal.com/", seen: "Black hero with a sewing photograph, Georgia headline, gold WhatsApp button, a “K” monogram in a square.", lesson: "Content-rich and SEO-led; a dark-gold “atelier” cliché." },
+          { name: "Çiçek Terzi", where: "Tuzla", href: "https://cicekterzidikimevi.com/", seen: "Cormorant Garamond headline with a plum italic, green WhatsApp as the primary CTA, eight service cards, a diamond badge.", lesson: "Clear services; a generic layout." },
+          { name: "Türk Terzi", where: "Kartal", href: "https://turkterzi.com/", seen: "Black hero, Italiana headline, numbered nav, a mobile tab bar, a “TT” monogram in a circle. The page was 9,550 px tall.", lesson: "Fashion-house styling." },
+          { name: "Henry Poole & Co", where: "Savile Row", href: "https://henrypoole.com/", seen: "A newsletter modal covers the hero on load; a centred serif wordmark with “Savile Row London”.", lesson: "A heritage wordmark works with two centuries of equity — it does not transfer to a neighbourhood shop." },
+          { name: "Anderson & Sheppard", where: "London", href: "https://www.anderson-sheppard.co.uk/", seen: "A full-bleed photograph of the shop interior; wordmark in a black engraved-style bar.", lesson: "Showing the real interior is the strongest trust signal." },
+          { name: "Alterations Maison", where: "London", href: "https://alterationsmaison.co.uk/", seen: "Cormorant headline, an “AM” monogram, no tel: link on the page, 11,128 px tall.", lesson: "Even an alterations-only business borrows the bespoke look; no phone link is a miss." },
+          { name: "SOJO", where: "London", href: "https://www.sojo.uk/", seen: "Terracotta photograph, a white grotesk headline, a spaced-caps “SOJO” wordmark, a “Fix an item” CTA.", lesson: "Repair can be friendly and modern rather than luxurious — the closest in spirit to Çıtı Pıtı." }
+        ],
+        notReviewed: "Excluded on 3 Dec 2026: theseam.com (an unrelated US agribusiness), theseam.co.uk (a domain for sale), savvatailors.com (connection closed).",
+        after: "Across the four Istanbul sites: Didone or Garamond italic headlines, cream or black, scissors or a monogram in a circle. All have tel: and WhatsApp links. None shows live open or closed status. Six of eight marks use a monogram or scissors, so both were avoided as the primary idea."
+      },
+      siteCompare: [
+        { src: "assets/work/citi-piti-terzi/case-study/compare-desktop-hero-A-B-C.webp", width: 2400, height: 576, caption: "Desktop first screen · A, B, C", alt: "The three desktop website first screens: A Pembe İğne, a paper-and-pink page with the logo and an arched photograph; B Esnaf Mührü, a chair-blue hero with a round seal; C Mezura, a status-board hero with tape-measure cues." },
+        { src: "assets/work/citi-piti-terzi/case-study/compare-mobile-hero-A-B-C.webp", width: 1290, height: 964, caption: "Mobile first screen · A, B, C", alt: "The three mobile website first screens for directions A, B and C." }
+      ],
+      siteDirections: [
+        {
+          key: "A", name: "Pembe İğne", score: "36", recommended: true,
+          idea: "Paper and pink, carrying logo F: hero copy on the left, the shop photograph in an arched frame on the right.",
+          swatches: ["#F7F1E6", "#D7336B", "#1E2433", "#C3CBB0"],
+          facts: [
+            ["Type", "Baloo 2 with DM Sans."],
+            ["What it includes", "A live “Şu an açık” pill, a telephone CTA, 5,0 · 547 as proof, services as icon cards, a dark Atölye band, Google score bars (540 / 6 / 0 / 0 / 1), an hours table and a click-to-load map, plus a sticky mobile bar for Ara / Yol tarifi."]
+          ],
+          desktop: { src: "assets/work/citi-piti-terzi/case-study/A-pembe-igne--desktop-hero.webp", width: 1440, height: 900, alt: "Direction A desktop hero: paper and pink, the headline on the left, an arched workshop photograph on the right, and the F2 logo in the nav." },
+          mobile: { src: "assets/work/citi-piti-terzi/case-study/A-pembe-igne--mobile-hero.webp", width: 780, height: 1688, alt: "Direction A mobile hero, with a sticky Ara / Yol tarifi bar." },
+          screens: [
+            { name: "Hero", image: "desktop" },
+            { name: "Hizmetler", src: "assets/work/citi-piti-terzi/case-study/A-pembe-igne--desktop-hizmetler.webp", width: 1440, height: 565, alt: "Direction A services section, as icon cards." },
+            { name: "İletişim", src: "assets/work/citi-piti-terzi/case-study/A-pembe-igne--desktop-iletisim.webp", width: 1440, height: 689, alt: "Direction A location and hours, with a click-to-load map." }
+          ]
+        },
+        {
+          key: "B", name: "Esnaf Mührü", score: "29",
+          idea: "A chair-blue hero with the round seal of logo C at the centre.",
+          swatches: ["#2C4A9A", "#C3CBB0", "#D7336B"],
+          facts: [
+            ["Type", "DM Serif Display headline, carrying logo C."],
+            ["What it includes", "A numbered “tadilat defteri”, a postcard photograph, and a navy “esnaf kartı” with a large phone number."]
+          ],
+          desktop: { src: "assets/work/citi-piti-terzi/case-study/B-esnaf-muhru--desktop-hero.webp", width: 1440, height: 900, alt: "Direction B desktop hero: chair-blue, with the round shop seal centred." },
+          mobile: { src: "assets/work/citi-piti-terzi/case-study/B-esnaf-muhru--mobile-hero.webp", width: 780, height: 1688, alt: "Direction B mobile hero, built around the round seal." },
+          screens: [
+            { name: "Hero", image: "desktop" },
+            { name: "Hizmetler", src: "assets/work/citi-piti-terzi/case-study/B-esnaf-muhru--desktop-hizmetler.webp", width: 1440, height: 582, alt: "Direction B services, as a numbered ledger." },
+            { name: "İletişim", src: "assets/work/citi-piti-terzi/case-study/B-esnaf-muhru--desktop-iletisim.webp", width: 1440, height: 558, alt: "Direction B contact, with a large phone number on a navy card." }
+          ]
+        },
+        {
+          key: "C", name: "Mezura", score: "34",
+          idea: "A tape-measure ruler and a status-board first screen, carrying logo D.",
+          swatches: ["#F2C230", "#1E2433", "#C99A3D"],
+          facts: [
+            ["Type", "Big Shoulders Display and DM Mono, carrying logo D."],
+            ["What it includes", "Status tiles for open now / call / address / Google, centimetre-numbered service rows, and a seven-day hours strip. Direction A borrows the status tiles and the seven-day strip for mobile."]
+          ],
+          desktop: { src: "assets/work/citi-piti-terzi/case-study/C-mezura--desktop-hero.webp", width: 1440, height: 900, alt: "Direction C desktop hero: a status-board first screen with tape-measure cues." },
+          mobile: { src: "assets/work/citi-piti-terzi/case-study/C-mezura--mobile-hero.webp", width: 780, height: 1688, alt: "Direction C mobile hero, with status tiles on the first screen." },
+          screens: [
+            { name: "Hero", image: "desktop" },
+            { name: "Hizmetler", src: "assets/work/citi-piti-terzi/case-study/C-mezura--desktop-hizmetler.webp", width: 1440, height: 589, alt: "Direction C services, as centimetre-numbered rows." },
+            { name: "İletişim", src: "assets/work/citi-piti-terzi/case-study/C-mezura--desktop-iletisim.webp", width: 1440, height: 530, alt: "Direction C hours and map, with a seven-day strip." }
+          ]
+        }
+      ],
+      evaluation: {
+        note: "Scores are the designer's judgement after building the directions, not user-test results. The logo was scored out of 60 (six criteria, each out of 10). The website table below is out of 40 (eight criteria, each out of 5).",
+        outOf: "40",
+        directions: [
+          { key: "A", name: "Pembe İğne" },
+          { key: "B", name: "Esnaf Mührü" },
+          { key: "C", name: "Mezura" }
+        ],
+        criteria: [
+          ["Call speed on mobile", 5, 4, 5],
+          ["Hours clarity", 4, 3, 5],
+          ["Fits the shop", 5, 3, 3],
+          ["Distinct from the Turkish template", 5, 3, 4],
+          ["Logo integration", 5, 3, 3],
+          ["Readability and accessibility", 4, 4, 4],
+          ["Honest proof", 4, 4, 5],
+          ["Easy to build and maintain", 4, 5, 5]
+        ],
+        totals: [36, 29, 34]
+      },
+      solution: {
+        why: [
+          "F uses the four dotless ı that only this name has, so the mark is Turkish-specific and as playful as “çıtı pıtı”.",
+          "Two refinement rounds stopped the needles reading as pencils and stopped the ı reading as “l”; the F2 icon, set in the shop’s arched window, also carries concept E’s continuity with the existing pink lettering.",
+          "Vitrin pembesi #D7336B is cleaned from the window vinyl, so people already know the shop by this pink; none of the tailor sites reviewed uses pink (they use gold, black or plum).",
+          "Site A scored 36 out of 40 and carries logo F, with live hours, a telephone CTA and the 5.0 rating on the first screen. It borrows C’s status tiles and seven-day strip for mobile."
+        ],
+        needs: [
+          "Permission to use the owner-uploaded interior photograph.",
+          "Confirm the services list, the hours, and whether WhatsApp is in use on the 0532 number. No WhatsApp button is on any of the sites, because it is unverified.",
+          "Refine F2 and site A in Figma at 1440 and 390, then build."
+        ],
+        how: "A visitor from Google sees a mark that could only belong to this name, whether the shop is open, the 5.0 rating from 547 reviews, where it is in Beşiktaş, and a single tap to call. Every fact on the page comes from the public listing, dated 3 December 2026, in the brief."
+      }
+    }
   }
 ];

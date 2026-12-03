@@ -3,10 +3,10 @@
   var D = document;
   var root = D.documentElement;
   var projects = window.PROJECTS || [];
-  var CATS = { digital: "Digital product", visual: "Visual & content", engineering: "Engineering study" };
+  var CATS = { digital: "Digital product", visual: "Visual identity", engineering: "Engineering study" };
   var SECTIONS = [
     { key: "digital", label: "Digital products" },
-    { key: "visual", label: "Visual & content" },
+    { key: "visual", label: "Visual identity" },
     { key: "engineering", label: "Engineering studies" }
   ];
   // Sticky-note palette for projects: bright enough to lead, soft enough for the dark file.
@@ -172,6 +172,9 @@
     csZoom = [];
     if (!cs) { caseEl.hidden = true; caseEl.innerHTML = ""; return; }
     var dec = cs.decision, dirs = cs.directions || [], pr = cs.problem, bm = cs.benchmarks, bs = cs.brainstorm, ev = cs.evaluation, so = cs.solution;
+    var evDirs = (ev && ev.directions && ev.directions.length) ? ev.directions : dirs;
+    var evOut = (ev && ev.outOf) || (dec && dec.outOf) || "35";
+    var siteDirs = cs.siteDirections || [];
     var outOf = (dec && dec.outOf) || "35";
     var decLabel = (dec && dec.label) || (dirs[0] ? "Direction " + dirs[0].key + " · " + dirs[0].name : "");
     var toc = [];
@@ -180,6 +183,7 @@
     if (pr) toc.push(["cs-problem", "Problem"]);
     if (bm) toc.push(["cs-bench", "Benchmarks"]);
     if (bs) toc.push(["cs-brainstorm", "Brainstorm"]);
+    if (siteDirs.length) toc.push(["cs-sites", "Website"]);
     if (dirs.some(function (d) { return d.screens && d.screens.length; })) toc.push(["cs-screens", "Variations"]);
     if (ev) toc.push(["cs-eval", "Evaluation"]);
     if (so) toc.push(["cs-solution", "Solution"]);
@@ -232,8 +236,8 @@
           dirs.map(function (d, i) {
             return csPanel("csd", d, i,
               '<div class="cs-dir">' +
-                '<figure class="cs-fig cs-dir-desk">' + csImg(d.desktop, d.key + " · " + d.name + " — desktop") + "<figcaption>Desktop · 1440 px</figcaption></figure>" +
-                '<figure class="cs-fig cs-dir-mob">' + csImg(d.mobile, d.key + " · " + d.name + " — mobile", "is-mobile", true) + "<figcaption>Mobile · 390 px</figcaption></figure>" +
+                (d.desktop ? '<figure class="cs-fig cs-dir-desk">' + csImg(d.desktop, d.key + " · " + d.name + " — desktop") + "<figcaption>" + esc(d.desktop.caption || "Desktop") + "</figcaption></figure>" : "") +
+                (d.mobile ? '<figure class="cs-fig cs-dir-mob">' + csImg(d.mobile, d.key + " · " + d.name + " — mobile", "is-mobile", true) + "<figcaption>" + esc(d.mobile.caption || "Mobile · 390 px") + "</figcaption></figure>" : "") +
                 '<div class="cs-dir-info">' +
                   (d.recommended ? '<p class="cs-chip">Recommended</p>' : "") +
                   '<p class="cs-dir-idea">' + esc(d.idea) + "</p>" +
@@ -292,6 +296,39 @@
       "</section>";
     }
 
+    if (siteDirs.length) {
+      var siteCmp = "";
+      if (cs.siteCompare && cs.siteCompare[0]) {
+        siteCmp += '<figure class="cs-fig cs-fig-wide">' + csImg(cs.siteCompare[0], cs.siteCompare[0].caption) + "<figcaption>" + esc(cs.siteCompare[0].caption) + "</figcaption></figure>";
+        if (cs.siteCompare[1]) siteCmp += '<figure class="cs-fig cs-fig-wide">' + csImg(cs.siteCompare[1], cs.siteCompare[1].caption) + "<figcaption>" + esc(cs.siteCompare[1].caption) + "</figcaption></figure>";
+      }
+      html += '<section class="cs-sec" id="cs-sites" aria-labelledby="cs-sites-t">' +
+        csHead(nextNo(), "Website directions", "cs-sites") + siteCmp +
+        '<div class="cs-switch">' +
+          csTabs("csw", siteDirs, "Website directions", (ev && ev.outOf) || "40") +
+          siteDirs.map(function (d, i) {
+            return csPanel("csw", d, i,
+              '<div class="cs-dir">' +
+                (d.desktop ? '<figure class="cs-fig cs-dir-desk">' + csImg(d.desktop, d.key + " · " + d.name + " — desktop") + "<figcaption>Desktop · 1440 px</figcaption></figure>" : "") +
+                (d.mobile ? '<figure class="cs-fig cs-dir-mob">' + csImg(d.mobile, d.key + " · " + d.name + " — mobile", "is-mobile", true) + "<figcaption>Mobile · 390 px</figcaption></figure>" : "") +
+                '<div class="cs-dir-info">' +
+                  (d.recommended ? '<p class="cs-chip">Recommended</p>' : "") +
+                  (d.idea ? '<p class="cs-dir-idea">' + esc(d.idea) + "</p>" : "") +
+                  '<p class="cs-swatches" aria-hidden="true">' + (d.swatches || []).filter(function (h) { return HEX.test(h); }).map(function (h) {
+                    return '<span style="background:' + h + '" title="' + h + '"></span>';
+                  }).join("") + "</p>" +
+                  (d.facts ? '<dl class="cs-facts">' + d.facts.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>" : "") +
+                "</div>" +
+              "</div>" +
+              (d.screens && d.screens.length ? '<div class="cs-screens">' + d.screens.map(function (sc) {
+                var m = sc.image === "desktop" ? d.desktop : sc;
+                return '<article class="cs-screen"><figure class="cs-fig">' + csImg(m, d.key + " · " + sc.name) + '</figure><div class="cs-screen-txt"><h4>' + esc(sc.name) + "</h4></div></article>";
+              }).join("") + "</div>" : ""));
+          }).join("") +
+        "</div>" +
+      "</section>";
+    }
+
     if (dirs.some(function (d) { return d.screens && d.screens.length; })) {
       html += '<section class="cs-sec" id="cs-screens" aria-labelledby="cs-screens-t">' +
         csHead(nextNo(), "Key-screen variations", "cs-screens") +
@@ -319,14 +356,14 @@
         (ev.note ? '<p class="cs-disclaimer cs-disclaimer-sm"><span class="cs-dot" aria-hidden="true"></span>' + esc(ev.note) + "</p>" : "") +
         '<div class="cs-eval">' +
           '<div class="cs-table-wrap"><table class="cs-table cs-scores">' +
-            '<caption class="sr">Scores from 1 to 5 per criterion for each direction, total out of ' + esc(outOf) + "</caption>" +
-            '<thead><tr><th scope="col">Criterion</th>' + dirs.map(function (d) { return '<th scope="col" class="dir-' + esc(d.key) + '">' + esc(d.key) + "<small>" + esc(d.name) + "</small></th>"; }).join("") + "</tr></thead><tbody>" +
+            '<caption class="sr">Scores from 1 to 5 per criterion for each direction, total out of ' + esc(evOut) + "</caption>" +
+            '<thead><tr><th scope="col">Criterion</th>' + evDirs.map(function (d) { return '<th scope="col" class="dir-' + esc(d.key) + '">' + esc(d.key) + "<small>" + esc(d.name) + "</small></th>"; }).join("") + "</tr></thead><tbody>" +
             ev.criteria.map(function (c) {
-              return '<tr><th scope="row">' + esc(c[0]) + "</th>" + dirs.map(function (d, k) {
+              return '<tr><th scope="row">' + esc(c[0]) + "</th>" + evDirs.map(function (d, k) {
                 return '<td class="dir-' + d.key + '">' + dots(c[k + 1]) + '<span class="cs-num">' + esc(c[k + 1]) + "</span></td>";
               }).join("") + "</tr>";
             }).join("") +
-            '</tbody><tfoot><tr><th scope="row">Total /' + esc(outOf) + "</th>" + ev.totals.map(function (t, k) { return '<td class="dir-' + dirs[k].key + '">' + esc(t) + "</td>"; }).join("") + "</tr></tfoot>" +
+            '</tbody><tfoot><tr><th scope="row">Total /' + esc(evOut) + "</th>" + ev.totals.map(function (t, k) { return '<td class="dir-' + evDirs[k].key + '">' + esc(t) + "</td>"; }).join("") + "</tr></tfoot>" +
           "</table></div>" +
           (ev.measures ? '<div class="cs-measure">' +
             '<p class="cs-eyebrow">' + esc(ev.measures.title) + "</p>" + bars(ev.measures.rows, maxLen) +
@@ -502,7 +539,7 @@
 
     var usedCats = SECTIONS.filter(function (sec) { return (byCat[sec.key] || []).length; });
     SECTIONS.forEach(function (sec) {
-      $("sec-" + sec.key).style.display = (usedCats.length > 1 && (byCat[sec.key] || []).length) ? "" : "none";
+      $("sec-" + sec.key).style.display = (!narrow && usedCats.length > 1 && (byCat[sec.key] || []).length) ? "" : "none";
     });
 
     if (!narrow) {
@@ -514,14 +551,18 @@
 
       var X0 = 640, Y0 = 64;
       place($("zone-projects"), X0, Y0);
-      var featured = notes.length <= 3 && usedCats.length <= 1;
-      if (featured) {
-        var CW = 380, CH = 252, G = 40;
-        notes.forEach(function (n, i) {
-          var x = X0 + i * (CW + G), y = Y0;
-          n.el.classList.add("pn--lg");
-          place(n.el, x, y); n.el.style.width = CW + "px"; n.el.style.height = CH + "px";
-          n.x = x; n.y = y; n.w = CW; n.h = CH;
+      if (notes.length <= 6) {
+        var CW = 300, CH = 240, G = 28, GG = 80, gx = X0;
+        usedCats.forEach(function (sec) {
+          var list = byCat[sec.key];
+          if (usedCats.length > 1) place($("sec-" + sec.key), gx, Y0);
+          list.forEach(function (n, i) {
+            n.el.classList.add("pn--lg");
+            var x = gx + i * (CW + G), y = Y0;
+            place(n.el, x, y); n.el.style.width = CW + "px"; n.el.style.height = CH + "px";
+            n.x = x; n.y = y; n.w = CW; n.h = CH;
+          });
+          gx += list.length * (CW + G) - G + GG;
         });
       } else {
         var gx = X0, CW2 = 172, CH2 = 142, G2 = 18, GG = 40;
@@ -551,15 +592,15 @@
       var Y = intro.offsetHeight + 40 + LABEL;
       place($("zone-projects"), 0, Y);
       var nN = notes.length, Gn, CWn, CHn, colsN;
-      if (nN <= 3) {
-        Gn = 24; colsN = Math.max(nN, 1);
+      if (nN <= 4) {
+        Gn = 24; colsN = nN === 4 ? 2 : Math.max(nN, 1);
         CWn = Math.floor((W - (colsN - 1) * Gn) / colsN);
-        CHn = 220;
+        CHn = nN === 4 ? 200 : 220;
       } else {
         Gn = 15; colsN = 5; CWn = 180; CHn = 140;
       }
       notes.forEach(function (n, i) {
-        n.el.classList.toggle("pn--lg", nN <= 3);
+        n.el.classList.toggle("pn--lg", nN <= 4);
         var x = (i % colsN) * (CWn + Gn), y = Y + Math.floor(i / colsN) * (CHn + Gn);
         place(n.el, x, y); n.el.style.width = CWn + "px"; n.el.style.height = CHn + "px";
         n.x = x; n.y = y; n.w = CWn; n.h = CHn;
@@ -719,8 +760,7 @@
 
   // flows from grouped media (Speaksynq) or a scrollable page (ASC)
   function protoPlan(p) {
-    var media = frames;
-    var grouped = media.some(function (m) { return m.group; });
+    var media = (typeof mediaOf === "function" && p) ? mediaOf(p) : frames;
     function flowsOf(group) {
       var rows = [];
       media.forEach(function (m) {
@@ -731,9 +771,13 @@
       });
       return rows;
     }
-    if (grouped) return { mode: "flow", laptop: flowsOf("Web"), phone: flowsOf("Mobile") };
-    var desk = media.filter(function (m) { return !isPhone(m) && !m.kind; });
-    var ph = media.filter(isPhone);
+    var web = media.filter(function (m) { return m.group === "Web"; });
+    var phG = media.filter(function (m) { return m.group === "Mobile"; });
+    var hasFlowRows = web.some(function (m) { return m.row; }) || phG.some(function (m) { return m.row; });
+    if (hasFlowRows && p.showcase !== "page") return { mode: "flow", laptop: flowsOf("Web"), phone: flowsOf("Mobile") };
+    if (web.length || phG.length) return { mode: "page", laptop: web, phone: phG };
+    var desk = media.filter(function (m) { return !m.group && !isPhone(m) && !m.kind; });
+    var ph = media.filter(function (m) { return !m.group && isPhone(m); });
     if (desk.length || ph.length) return { mode: "page", laptop: desk, phone: ph };
     return { mode: "empty" };
   }
@@ -1058,9 +1102,11 @@
     }
 
     var X = narrow ? 0 : 480, y = narrow ? noteR.h + 120 : 0;
-    var scRect = buildShowcase(p, X, y, narrow);
-    rs.push(scRect);
-    y += scRect.h + (narrow ? 200 : 260);
+    var scRect = null;
+    var leadMedia = frames.filter(function (m) { return m.group && m.group !== "Web" && m.group !== "Mobile"; });
+    var logoFirst = leadMedia.length > 0;
+    var plan = protoPlan(p);
+
     function addRow(label, list, w, isPh) {
       var sec = D.createElement("p");
       sec.className = "cv-sec pc-sec"; sec.setAttribute("aria-hidden", "true");
@@ -1088,14 +1134,14 @@
       });
       y += maxH + (narrow ? 120 : 150);
     }
-    var grouped = frames.some(function (m) { return m.group; });
-    pcGroups = {};
-    if (grouped) {
+
+    function layoutGroups(subset) {
       var CFG = narrow
         ? { Web: [400, 3, 56], Mobile: [200, 4, 40] }
         : { Web: [480, 7, 64], Mobile: [220, 13, 48] };
       var groups = [];
-      frames.forEach(function (m) {
+      subset.forEach(function (m) {
+        if (!m.group) return;
         var g = null; groups.forEach(function (x) { if (x.name === m.group) g = x; });
         if (!g) { g = { name: m.group, rows: [] }; groups.push(g); }
         var r = null; g.rows.forEach(function (x) { if (x.title === m.row) r = x; });
@@ -1103,7 +1149,6 @@
         r.list.push(m);
       });
       var LINE = narrow ? 1360 : 3744;
-      var firstItems = null;
       groups.forEach(function (g) {
         var g0 = y;
         var gh = D.createElement("h3");
@@ -1111,14 +1156,15 @@
         pcWorld.appendChild(gh); place(gh, X, y);
         y += narrow ? 150 : 190;
         g.rows.forEach(function (r) {
-          var rh = D.createElement("p");
-          rh.className = "pc-row-h";
-          rh.innerHTML = esc(r.title) + ' <span>' + pad(r.list.length) + "</span>";
-          pcWorld.appendChild(rh); place(rh, X, y);
-          y += 70;
+          if (r.title) {
+            var rh = D.createElement("p");
+            rh.className = "pc-row-h";
+            rh.innerHTML = esc(r.title) + ' <span>' + pad(r.list.length) + "</span>";
+            pcWorld.appendChild(rh); place(rh, X, y);
+            y += 70;
+          }
           var cfg = CFG[g.name], items = [];
           if (cfg) {
-            // a flow: frames in order, wrapping into lines, arrows between steps
             var w = cfg[0], cols = cfg[1], gap = cfg[2], lineH = 0;
             r.list.forEach(function (m, k) {
               var col = k % cols;
@@ -1130,7 +1176,6 @@
             });
             y += lineH + 40;
           } else {
-            // boards and components: shelf-packed at a calm size
             var kind = r.list[0].kind;
             var x0 = X, lh = 0, sh = kind === "component" ? 0 : (narrow ? 640 : 1000);
             r.list.forEach(function (m) {
@@ -1142,47 +1187,72 @@
             });
             y += lh + 40;
           }
-          if (!firstItems) firstItems = items;
+          if (!pcFirst.length) pcFirst = items;
           y += narrow ? 120 : 150;
         });
         pcGroups[g.name] = { x: X - 40, y: g0 - 40, w: LINE + 80, h: y - g0 };
         y += narrow ? 80 : 140;
       });
-      pcFirst = firstItems || [];
+    }
+
+    pcGroups = {};
+    pcFirst = [];
+    if (logoFirst) layoutGroups(leadMedia);
+
+    if (plan.mode !== "empty") {
+      scRect = buildShowcase(p, X, y, narrow);
+      rs.push(scRect);
+      y += scRect.h + (narrow ? 200 : 260);
+    }
+
+    var grouped = frames.some(function (m) { return m.group; });
+    if (grouped) {
+      layoutGroups(logoFirst ? frames.filter(function (m) { return m.group === "Web" || m.group === "Mobile"; }) : frames);
     } else {
-    if (desk.length) addRow("Web", desk, narrow ? 400 : 640, false);
+      var desk = frames.filter(function (m) { return !isPhone(m); });
+      var phone = frames.filter(isPhone);
+      if (desk.length) addRow("Web", desk, narrow ? 400 : 640, false);
       if (phone.length) addRow("Mobile", phone, narrow ? 200 : 300, true);
       if (cs && narrow) { place(cs, 0, y - 40, 400); rs.push(elRect(cs)); }
-      if (false && !desk.length && !phone.length) {
-        var ph = D.createElement("div");
-        ph.className = "pc-empty";
-        ph.innerHTML = '<p class="cv-sec pc-sec" aria-hidden="true">Designs</p>' +
-          '<div class="pc-empty-in"><span class="pc-empty-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="3.5" y="5" width="17" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 19.5h6M12 16v3.5" stroke="currentColor" stroke-width="1.3"/></svg></span>' +
-          '<p class="pc-empty-t">Designs coming soon</p></div>';
-        pcWorld.appendChild(ph);
-        var pw = narrow ? 400 : 720, phh = narrow ? 300 : 460;
-        place(ph, X, y, pw);
-        ph.style.height = phh + "px";
-        rs.push({ x: X, y: y, w: pw, h: phh });
+    }
+
+    pcAll = pad4(union(rs), 70, 20, 20, 20);
+    var rowFirst = (logoFirst ? pcFirst : (grouped ? pcFirst : pcItems.filter(function (it) { return it.el.classList.contains("is-phone-ab") === ((frames.filter(function (m) { return !isPhone(m); }).length) === 0); }))).slice(0, narrow ? (logoFirst ? 2 : 1) : (logoFirst ? 4 : 2));
+    if (!logoFirst && grouped) rowFirst = pcFirst.slice(0, narrow ? 1 : 3);
+    var first = [noteR].concat(rowFirst.map(function (it) { return { x: it.x, y: it.y, w: it.w, h: Math.min(it.h, narrow ? 420 : 900) }; }));
+    if (logoFirst && first.length) {
+      pcStart = pad4(union(first), narrow ? 30 : 50, 20, 20, 20);
+    } else if (scRect) {
+      pcStart = narrow
+        ? pad4(union([noteR, { x: scRect.x, y: scRect.y, w: scRect.w, h: protoState.devRect.laptop.y + protoState.devRect.laptop.h + 150 - scRect.y }]), 20, 10, 10, 10)
+        : pad4(union([noteR, scRect]), 50, 20, 20, 20);
+    } else {
+      pcStart = pad4(union(first), 70, 20, 20, 20);
+    }
+
+    if (scRect) {
+      var protoG = { x: scRect.x - 40, y: scRect.y - 40, w: scRect.w + 80, h: scRect.h + 80 };
+      var protoName = logoFirst ? "Website" : "Prototype";
+      if (logoFirst) {
+        var ordered = {}, placed = false;
+        Object.keys(pcGroups).forEach(function (k) {
+          ordered[k] = pcGroups[k];
+          if (!placed && k === leadMedia[leadMedia.length - 1].group) { ordered[protoName] = protoG; placed = true; }
+        });
+        if (!placed) ordered[protoName] = protoG;
+        pcGroups = ordered;
+      } else {
+        var withProto = {}; withProto[protoName] = protoG;
+        Object.keys(pcGroups).forEach(function (k) { withProto[k] = pcGroups[k]; });
+        pcGroups = withProto;
       }
     }
-    pcAll = pad4(union(rs), 70, 20, 20, 20);
-    // open on the title note + the first frames of each row
-    // open on the title note + the first frames of the first row
-    var rowFirst = grouped ? pcFirst.slice(0, narrow ? 1 : 3)
-      : pcItems.filter(function (it) { return it.el.classList.contains("is-phone-ab") === (desk.length === 0); }).slice(0, narrow ? 1 : 2);
-    var first = [noteR].concat(rowFirst.map(function (it) { return { x: it.x, y: it.y, w: it.w, h: Math.min(it.h, narrow ? 420 : 900) }; }));
-    // open on the showcase (title note + devices); phones start on the laptop
-    pcStart = narrow
-      ? pad4(union([noteR, { x: scRect.x, y: scRect.y, w: scRect.w, h: protoState.devRect.laptop.y + protoState.devRect.laptop.h + 150 - scRect.y }]), 20, 10, 10, 10)
-      : pad4(union([noteR, scRect]), 50, 20, 20, 20);
-    pcGroups = Object.assign({ Prototype: { x: scRect.x - 40, y: scRect.y - 40, w: scRect.w + 80, h: scRect.h + 80 } }, pcGroups);
     pcCsBtn.hidden = !p.caseStudy;
     var names = Object.keys(pcGroups);
     pcChips.hidden = names.length < 2;
     pcChips.innerHTML = names.map(function (n) { return '<button type="button" class="chip" data-pgroup="' + esc(n) + '">' + esc(n) + "</button>"; }).join("");
 
-    function addFrame(m, x, fy, w, h, isPh, step, kind) {
+        function addFrame(m, x, fy, w, h, isPh, step, kind) {
       var i = frames.indexOf(m);
       var a = D.createElement("button");
       a.type = "button";
